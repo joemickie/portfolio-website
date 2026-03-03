@@ -9,6 +9,7 @@ I specialize in building scalable APIs, authentication systems, and enterprise-g
 ## 🔹 Technologies Used
 - HTML5
 - CSS3
+- JavaScript
 - Git & GitHub
 - GitHub Pages (Deployment)
 - Formspree (Contact Form API)
@@ -16,6 +17,7 @@ I specialize in building scalable APIs, authentication systems, and enterprise-g
 ## 🔹 Projects Completed In This Course
 - HTML structure projects
 - CSS styling exercises
+- JavaScript functionality
 - Responsive layout exercises
 - Portfolio Website (Final Project)
 
