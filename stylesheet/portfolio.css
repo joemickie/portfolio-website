@@ -1,148 +1,352 @@
-body {
-    margin: 0%;
-    font-family: 'Poppins', sans-serif;
-    background-color: #0f172a;
-    color: #f1f5f9;
+/* ===========================
+   GENERAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* Headings */
-h1 {
-    text-transform: uppercase;
-    text-align: center;
-    margin-top: 3%;
-    color: #38bdf8;
+html{
+    scroll-behavior:smooth;
 }
 
-.white-text {
-    color: #ffffff;
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    color:#f8fafc;
+    line-height:1.7;
 }
 
-p {
-    text-align: justify;
-    letter-spacing: 1px;
-    font-size: 18px;
-    padding-left: 20px;
-    padding-right: 20px;
+/* ===========================
+   NAVBAR
+=========================== */
+
+.Navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#111827;
+    z-index:999;
+    display:flex;
+    justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.5);
 }
 
-.center {
-    text-align: center;
+.Navbar a{
+    color:white;
+    text-decoration:none;
+    padding:20px 24px;
+    transition:.3s;
+    font-weight:500;
 }
 
-a {
-    color: #38bdf8;
+.Navbar a:hover{
+    background:#2563eb;
 }
 
-img {
-    border-radius: 8px;
-    max-width: 100%;
-    height: 340px;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+.Navbar a.active{
+    background:#1d4ed8;
 }
 
-/* Navbar */
-.Navbar {
-    overflow: hidden;
-    background-color: #1e293b;
-    position: fixed;
-    top: 0;
-    width: 100%;
+/* ===========================
+   VIDEO
+=========================== */
+
+#Typing_Video{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    object-fit:cover;
+    z-index:-2;
 }
 
-.Navbar a {
-    float: left;
-    display: block;
-    color: white;
-    padding: 14px 16px;
-    text-decoration: none;
-    font-size: 18px;
+#Home::after{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.60);
+    z-index:-1;
 }
 
-.Navbar a:hover {
-    background-color: #38bdf8;
-    color: black;
+/* ===========================
+   HERO
+=========================== */
+
+.Video_Text{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:40px;
 }
 
-.Navbar a.active {
-    background-color: #2563eb;
+.Video_Text h1{
+    color:white;
+    font-size:3.5rem;
+    margin-bottom:20px;
 }
 
-/* Video */
-#Typing_Video {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    min-width: 100%;
-    z-index: -1;
+.Video_Text p{
+    max-width:850px;
+    font-size:1.25rem;
+    color:white;
 }
 
-.Video_Text {
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    width: 100%;
-    padding: 20px;
-    position: relative;
+.white-text{
+    color:white;
 }
 
-/* Columns */
-* {
-    box-sizing: border-box;
+.center{
+    text-align:center;
 }
 
-.Column_1 {
-    float: left;
-    width: 50%;
-    padding: 10px;
-    height: 400px;
-    background-color: #1e293b;
+/* ===========================
+   ROWS
+=========================== */
+
+.Row{
+    display:flex;
+    flex-wrap:wrap;
+    min-height:500px;
 }
 
-.Column_2 {
-    float: left;
-    width: 50%;
-    padding: 10px;
-    height: 400px;
-    background-color: #334155;
+.Column_1,
+.Column_2{
+    flex:1;
+    min-width:320px;
+    padding:60px;
 }
 
-.Column_tall {
-    height: 450px;
+.Column_1{
+    background:#111827;
 }
 
-.Row:after {
-    content: "";
-    display: table;
-    clear: both;
+.Column_2{
+    background:#1e293b;
 }
 
-/* Contact Form */
-input[type=text] {
-    width: 100%;
-    padding: 12px;
-    border-radius: 4px;
-    margin-top: 6px;
-    margin-bottom: 16px;
+.Column_tall{
+    min-height:620px;
 }
 
-input[type=submit] {
-    background-color: #2563eb;
-    color: white;
-    font-weight: bold;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+/* ===========================
+   HEADINGS
+=========================== */
+
+h1{
+    color:#38bdf8;
+    text-transform:uppercase;
+    margin-bottom:30px;
+    text-align:center;
 }
 
-input[type=submit]:hover {
-    background-color: #1d4ed8;
-    transform: scale(1.1);
-    transition: 0.5s;
+h3{
+    color:white;
+    margin-top:25px;
+    margin-bottom:10px;
 }
 
-footer {
-    padding: 2%;
-    background-color: #1e293b;
+/* ===========================
+   TEXT
+=========================== */
+
+p{
+    font-size:17px;
+    color:#e2e8f0;
+    margin-bottom:20px;
+}
+
+a{
+    color:#38bdf8;
+}
+
+a:hover{
+    color:white;
+}
+
+/* ===========================
+   IMAGES
+=========================== */
+
+img{
+    width:100%;
+    border-radius:12px;
+    object-fit:cover;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+/* ===========================
+   PROJECT LIST
+=========================== */
+
+.skills-list{
+    list-style:none;
+    margin-top:30px;
+}
+
+.skills-list li{
+
+    background:#0f172a;
+
+    margin-bottom:15px;
+
+    padding:14px 18px;
+
+    border-left:5px solid #2563eb;
+
+    border-radius:6px;
+
+    transition:.3s;
+}
+
+.skills-list li:hover{
+
+    transform:translateX(8px);
+
+    background:#1e3a8a;
+
+}
+
+/* ===========================
+   CONTACT
+=========================== */
+
+form{
+    margin-top:20px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-family:Poppins;
+
+    font-size:16px;
+
+    outline:none;
+
+}
+
+textarea{
+    resize:vertical;
+}
+
+input[type=submit]{
+
+    margin-top:25px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+input[type=submit]:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    background:#111827;
+
+    text-align:center;
+
+    padding:35px;
+
+}
+
+footer p{
+
+    margin:0;
+
+    color:#cbd5e1;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media screen and (max-width:991px){
+
+    .Row{
+
+        flex-direction:column;
+
+    }
+
+    .Column_1,
+    .Column_2{
+
+        width:100%;
+
+        padding:40px;
+
+    }
+
+    .Video_Text h1{
+
+        font-size:2.5rem;
+
+    }
+
+    .Video_Text p{
+
+        font-size:1.05rem;
+
+    }
+
+    .Navbar{
+
+        flex-wrap:wrap;
+
+    }
+
+    .Navbar a{
+
+        flex:1 1 auto;
+
+        text-align:center;
+
+        padding:15px;
+
+    }
+
 }

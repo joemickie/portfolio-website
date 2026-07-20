@@ -1,108 +1,209 @@
-// Smooth Scroll for Navbar Links
+// =======================================
+// Smooth Scrolling
+// =======================================
 
-document.querySelectorAll('.Navbar a').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
+document.querySelectorAll(".Navbar a").forEach(link => {
+
+    link.addEventListener("click", function (e) {
+
         if (this.hash !== "") {
+
             e.preventDefault();
-            const target = document.querySelector(this.hash);
-            target.scrollIntoView({
-                behavior: 'smooth'
+
+            document.querySelector(this.hash).scrollIntoView({
+
+                behavior: "smooth"
+
             });
+
         }
+
     });
+
 });
 
+// =======================================
+// Active Navigation Highlight
+// =======================================
 
-// Highlight Active Navbar Link on Scroll
+const sections = document.querySelectorAll("div[id]");
+const navLinks = document.querySelectorAll(".Navbar a");
 
-window.addEventListener("scroll", function () {
-    let sections = document.querySelectorAll("div[id]");
-    let navLinks = document.querySelectorAll(".Navbar a");
+window.addEventListener("scroll", () => {
+
+    let current = "";
 
     sections.forEach(section => {
-        let top = window.scrollY;
-        let offset = section.offsetTop - 150;
-        let height = section.offsetHeight;
-        let id = section.getAttribute("id");
 
-        if (top >= offset && top < offset + height) {
-            navLinks.forEach(link => {
-                link.classList.remove("active");
-                if (link.getAttribute("href") === "#" + id) {
-                    link.classList.add("active");
-                }
-            });
+        const sectionTop = section.offsetTop - 160;
+
+        const sectionHeight = section.offsetHeight;
+
+        if (window.scrollY >= sectionTop &&
+            window.scrollY < sectionTop + sectionHeight) {
+
+            current = section.getAttribute("id");
+
         }
+
     });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
 });
 
+// =======================================
+// Fade In Animation
+// =======================================
 
-// Fade In Sections When Scrolling
+const observer = new IntersectionObserver((entries) => {
 
-const faders = document.querySelectorAll(".Row");
-
-const appearOptions = {
-    threshold: 0.3
-};
-
-const appearOnScroll = new IntersectionObserver(function (
-    entries,
-    appearOnScroll
-) {
     entries.forEach(entry => {
-        if (!entry.isIntersecting) {
-            return;
-        } else {
-            entry.target.style.opacity = 1;
-            entry.target.style.transform = "translateY(0px)";
-            appearOnScroll.unobserve(entry.target);
-        }
-    });
-},
-appearOptions);
 
-faders.forEach(fader => {
-    fader.style.opacity = 0;
-    fader.style.transform = "translateY(40px)";
-    fader.style.transition = "all 1s ease-out";
-    appearOnScroll.observe(fader);
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+}, {
+
+    threshold: 0.20
+
 });
 
+document.querySelectorAll(".Row").forEach(section => {
 
-// Form Validation Enhancement
+    observer.observe(section);
+
+});
+
+// =======================================
+// Contact Form Validation
+// =======================================
 
 const form = document.querySelector("form");
 
-form.addEventListener("submit", function (e) {
-    const email = document.querySelector("input[name='email']").value;
-    const name = document.querySelector("input[name='name']").value;
+if (form) {
 
-    if (name.length < 2) {
-        alert("Please enter a valid name.");
-        e.preventDefault();
-    }
+    form.addEventListener("submit", function (e) {
 
-    if (!email.includes("@")) {
-        alert("Please enter a valid email address.");
-        e.preventDefault();
-    }
-});
+        const name = document.querySelector("input[name='name']").value.trim();
 
+        const email = document.querySelector("input[name='email']").value.trim();
 
-// Typing Effect for Hero Text
+        const message = document.querySelector("textarea[name='message']").value.trim();
 
-const textElement = document.querySelector(".Video_Text q");
-const text = textElement.textContent;
-textElement.textContent = "";
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-let i = 0;
+        if (name.length < 2) {
 
-function typeWriter() {
-    if (i < text.length) {
-        textElement.textContent += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 40);
-    }
+            alert("Please enter your full name.");
+
+            e.preventDefault();
+
+            return;
+
+        }
+
+        if (!emailPattern.test(email)) {
+
+            alert("Please enter a valid email address.");
+
+            e.preventDefault();
+
+            return;
+
+        }
+
+        if (message.length < 10) {
+
+            alert("Please enter a longer message.");
+
+            e.preventDefault();
+
+        }
+
+    });
+
 }
 
-window.addEventListener("load", typeWriter);
+// =======================================
+// Typing Effect
+// =======================================
+
+const quote = document.querySelector(".Video_Text q");
+
+if (quote) {
+
+    const originalText = quote.textContent;
+
+    quote.textContent = "";
+
+    let index = 0;
+
+    function typeWriter() {
+
+        if (index < originalText.length) {
+
+            quote.textContent += originalText.charAt(index);
+
+            index++;
+
+            setTimeout(typeWriter, 40);
+
+        }
+
+    }
+
+    window.addEventListener("load", () => {
+
+        setTimeout(typeWriter, 500);
+
+    });
+
+}
+
+// =======================================
+// Hero Parallax Effect
+// =======================================
+
+window.addEventListener("scroll", () => {
+
+    const hero = document.querySelector(".Video_Text");
+
+    if (hero) {
+
+        hero.style.transform =
+            `translateY(${window.scrollY * 0.15}px)`;
+
+    }
+
+});
+
+// =======================================
+// Footer Year
+// =======================================
+
+const footer = document.querySelector("footer p");
+
+if (footer) {
+
+    footer.innerHTML =
+        `&copy; ${new Date().getFullYear()} Chukwuemeka Chinemelu<br>
+        Software Developer Portfolio<br>
+        Built with HTML, CSS & JavaScript`;
+
+}
